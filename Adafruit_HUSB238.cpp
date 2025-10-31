@@ -355,8 +355,8 @@ void Adafruit_HUSB238::requestPD() {
       Adafruit_BusIO_Register(i2c_dev, HUSB238_GO_COMMAND);
 
   // Create an Adafruit_I2CRegisterBits object for bits 0-4 of GO_COMMAND
-  Adafruit_I2CRegisterBits requestBits =
-      Adafruit_BusIO_RegisterBits(&goCommandRegister, 5, 0); // Bits 0-4, 5 bits total
+ Adafruit_I2CRegisterBits requestBits = Adafruit_BusIO_RegisterBits(
+      &goCommandRegister, 5, 0); // Bits 0-4, 5 bits total
 
   // Write 0b00001 to request the selected PDO
   requestBits.write(0b00001);
